@@ -1,0 +1,6 @@
+[submodule "research/cg4mctg-baseline/compmctg_protocols"]
+	path = research/cg4mctg-baseline/compmctg_protocols
+	url = https://github.com/Zhaoyi-Li21/compmctg_protocols
+[submodule "research/peft-mctg/compmctg_protocols"]
+	path = research/peft-mctg/compmctg_protocols
+	url = https://github.com/Zhaoyi-Li21/compmctg_protocols

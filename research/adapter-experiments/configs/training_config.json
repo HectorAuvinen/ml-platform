@@ -1,0 +1,18 @@
+{
+    "label_names":["labels"],
+    "evaluation_strategy":"epoch",
+    "save_strategy":"epoch",
+    "learning_rate":1e-4,
+    "num_train_epochs":30,
+    "per_device_eval_batch_size":16,
+    "eval_steps":1,
+    "logging_steps":200,
+    "output_dir":"/eval_results",
+    "overwrite_output_dir":true,
+    "remove_unused_columns":false,
+    "lr_scheduler_type":"linear",
+    "load_best_model_at_end":true,
+    "metric_for_best_model":"eval_accuracy",
+    "early_stopping_patience":3,
+    "save_total_limit":5              
+}

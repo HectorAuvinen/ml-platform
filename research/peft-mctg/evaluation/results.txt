@@ -1,0 +1,7 @@
+acc_sentiment: 0.7557
+acc_topic_cged: 0.9682
+acc_avg: 0.8619
+avg_ppl: 42.9
+dist1: 0.0754
+dist2: 0.4146
+dist3: 0.69

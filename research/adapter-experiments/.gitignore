@@ -1,0 +1,14 @@
+*.log
+
+temp/
+
+__pycache__
+
+.vscode/
+
+
+# different venvs on different machines (package version differ because of hardware)
+req_venv/
+test_venv/
+adapter_env/
+adapterenv/
