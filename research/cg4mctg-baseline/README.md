@@ -1,11 +1,6 @@
-# CG4MCTG — benchmark reproduction
-
-Snapshot of Hector Auvinen's reproduction branch, derived from the upstream ACL 2024 implementation. The upstream authors' original README and citation follow.
-
----
-
 # CG4MCTG
-This is the official implementation for the paper [Benchmarking and Improving Compositional Generalization of Multi-aspect Controllable Text Generation](https://arxiv.org/pdf/2404.04232.pdf) which has been accepted to appear at the main conference of ACL 2024. If you have any questions, please feel free to create an issue or contact the email: ztq602656097@mail.ustc.edu.cn, lizhaoyi777@mail.ustc.edu.cn.
+
+Reproduction of [Benchmarking and Improving Compositional Generalization of Multi-aspect Controllable Text Generation](https://aclanthology.org/2024.acl-long.351/), ACL 2024. See [benchmark inputs](../../PROVENANCE.md).
 
 ## Info
 - About the dataset in compmctg benchmark, please check [data](https://github.com/tqzhong/CG4MCTG/tree/main/data).

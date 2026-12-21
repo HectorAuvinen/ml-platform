@@ -1,11 +1,6 @@
-# PEFT-MCTG — MSc research extension
+# PEFT-MCTG
 
-This snapshot contains Hector Auvinen's experiments extending the CG4MCTG / DCG benchmark with bottleneck adapters, IA³, LoRA and SSF. Original benchmark authors and citation are retained below. Run the scripts from their original experiment directories using the upstream benchmark resources described in [PROVENANCE.md](../../PROVENANCE.md). The historical model dependencies are not guaranteed to run on current library releases.
-
----
-
-# CG4MCTG
-This is the official implementation for the paper [Benchmarking and Improving Compositional Generalization of Multi-aspect Controllable Text Generation](https://arxiv.org/pdf/2404.04232.pdf) which has been accepted to appear at the main conference of ACL 2024. If you have any questions, please feel free to create an issue or contact the email: ztq602656097@mail.ustc.edu.cn, lizhaoyi777@mail.ustc.edu.cn.
+PEFT-augmented Disentangled Controllable Generation with bottleneck adapters, IA³, LoRA and SSF. See [benchmark inputs](../../PROVENANCE.md) and the original paper below.
 
 ## Info
 - About the dataset in compmctg benchmark, please check [data](https://github.com/tqzhong/CG4MCTG/tree/main/data).

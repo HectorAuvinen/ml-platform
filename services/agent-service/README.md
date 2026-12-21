@@ -1,25 +1,20 @@
 # Agent Service
 
-A FastAPI API for collecting agent examples, curating datasets, recording feedback, and managing model weight artifacts. Includes PostgreSQL persistence, Swagger, migrations, a container image.
+FastAPI service for collecting examples and feedback, managing datasets,
+registering model versions and artifacts, and routing inference to Ollama.
 
-## What works now
+```mermaid
+flowchart LR
+    Client --> API[FastAPI]
+    API --> DB[(PostgreSQL)]
+    API --> Store[Artifact storage]
+    API --> Ollama[Ollama API]
+    Ollama --> GPU[GPU]
+```
 
-- Full create/read/list/replace/delete for entries, datasets, feedback, models, model versions, prompts and skills.
-- Arbitrary JSON entry content, attributes and tags. Entries need not belong to a dataset.
-- Many-to-many dataset membership; retry-safe add/remove; paginated member listing.
-- JSONL dataset export, streamed from the database.
-- Numeric scores/rewards, corrected responses, chosen/rejected preferences, and comments.
-- Model version metadata plus single-file weight upload, checksum, download and explicit deletion.
-- Idempotent Ollama model discovery and authenticated chat through the installed Ollama service.
-- Bearer API key required for every data operation. Swagger and OpenAPI describe the API publicly; they expose no stored records.
-- Database liveness/readiness checks, Alembic migrations, tests and CI/image publishing.
+## Setup
 
-Prompts and skills are editable text records in v1. Their revision history, training jobs, and dataset snapshots are future work. Ollama model discovery and chat are supported; no training or model modification happens automatically.
-
-## Local start
-
-Requires Python 3.12+, uv and Docker with Compose. The demo uses an isolated
-local PostgreSQL database, not an existing shared database.
+Requires Python 3.12+, uv and Docker with Compose. Use a dedicated local PostgreSQL database.
 
 ```bash
 docker compose up -d --wait postgres
@@ -126,8 +121,6 @@ The DB and filesystem cannot share one transaction. Failed upload commits remove
 Build with `docker build -t agent-service:local .`. Configure a dedicated
 PostgreSQL database, a strong bearer key, the Ollama URL (if needed), and a
 persistent artifact directory. Run Alembic migrations before starting the API.
-Cluster-specific deployment and credential scripts remain in the original service
-repository and are not included in this public portfolio.
 
 ## Development
 
@@ -138,7 +131,7 @@ uv run ruff check .
 uv run ruff format --check .
 ```
 
-Tests default to temporary SQLite for quick local checks. The upstream CI sets `AGENT_TEST_DATABASE_URL` to a disposable PostgreSQL 17 database and runs the same API tests there. Tests DROP ALL application tables in that test database. NEVER point this variable at your real database.
+Tests default to temporary SQLite for quick local checks. CI sets `AGENT_TEST_DATABASE_URL` to a disposable PostgreSQL 17 database and runs the same API tests there. Tests DROP ALL application tables in that test database. NEVER point this variable at your real database.
 
 Migrations:
 
@@ -150,12 +143,9 @@ uv run alembic check
 
 Review generated migrations. The application never runs `create_all` on startup.
 
-## Structure and next steps
+## Limitations
 
-`src/agent_service/`: config, SQLAlchemy models, request schemas, reusable CRUD routes, relationship/artifact endpoints, filesystem storage, application/authentication. `migrations/`: versioned schema. `tests/`: API behavior and artifact lifecycle. No queue, worker, GPU dependency or training framework is required yet.
+Dataset export streams current entry records; it does not freeze a dataset snapshot
+or join feedback into training examples. Prompts and skills are mutable records.
+Model training and deployment are separate from the service.
 
-Dataset export is a current raw-data export, not a frozen reproducible training snapshot, and doesn't automatically embed feedback. Next implement snapshot/version tables and explicit SFT/preference export validation. Then add prompt/skill revisions, training runs referencing snapshots and base weight versions, and evaluation results. Keep training execution in a separate worker/GPU Job; keep this API the control and metadata service.
-
-## Validation of this delivered project
-
-See `VALIDATION.md` for checks performed in the creation environment and checks that require a deployment.

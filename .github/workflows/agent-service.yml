@@ -1,0 +1,44 @@
+name: Agent Service
+on:
+  push:
+    paths:
+      - 'services/agent-service/**'
+      - '.github/workflows/agent-service.yml'
+  pull_request:
+    paths:
+      - 'services/agent-service/**'
+      - '.github/workflows/agent-service.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: services/agent-service
+    services:
+      postgres:
+        image: postgres:17-bookworm
+        env:
+          POSTGRES_DB: agent_test
+          POSTGRES_USER: agent_test
+          POSTGRES_PASSWORD: test-only
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U agent_test"
+          --health-interval 3s --health-retries 20
+    env:
+      AGENT_TEST_DATABASE_URL: postgresql+psycopg://agent_test:test-only@localhost:5432/agent_test
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          python-version: '3.12'
+      - run: uv sync --frozen
+      - run: uv run ruff check .
+      - run: uv run ruff format --check .
+      - run: uv run ty check
+      - run: uv run pytest
+      - run: docker build -t agent-service:test .
