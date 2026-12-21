@@ -14,3 +14,6 @@ __pycache__/
 wandb/
 outputs/
 checkpoints/
+
+training/portfolio-chat/adapters/
+training/portfolio-chat/*.jsonl

@@ -149,3 +149,15 @@ Dataset export streams current entry records; it does not freeze a dataset snaps
 or join feedback into training examples. Prompts and skills are mutable records.
 Model training and deployment are separate from the service.
 
+
+## Portfolio chat
+
+Enable with `AGENT_PORTFOLIO_CHAT_ENABLED=true` and set
+`AGENT_PORTFOLIO_MODEL=hector-portfolio:latest`. The public
+`POST /api/portfolio-chat` accepts a bounded alternating message history and
+an optional `contribute` boolean. Its model and inference limits are fixed
+server-side. Only consented question/answer pairs are saved as training
+candidates; the authenticated registry and data endpoints are not exposed
+by the website ingress.
+
+[Training workflow](../../training/portfolio-chat/README.md)

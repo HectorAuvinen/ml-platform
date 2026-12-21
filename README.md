@@ -14,7 +14,8 @@ flowchart LR
     end
 
     subgraph Serving
-        D[Agent service] --> M[(PostgreSQL)]
+        S[Portfolio website] --> D[Agent service]
+        D --> M[(PostgreSQL)]
         D --> W[Artifact storage]
         D --> G[Ollama]
         G --> GPU[GPU]
@@ -22,6 +23,9 @@ flowchart LR
 
     B -. training integration .-> D
     P[PEFT API] -. training integration .-> D
+    M --> T[Reviewed training dataset]
+    T --> L[Portfolio LoRA training]
+    L -. evaluated adapter .-> G
 ```
 
 Dotted edges represent planned integrations.
@@ -45,6 +49,7 @@ A variant using 75% fewer adapter parameters also improved over DCG.
 | [PEFT-MCTG](research/peft-mctg/) | Training and evaluation of PEFT-augmented controllable generation |
 | [CG4MCTG](research/cg4mctg-baseline/) | Benchmark reproduction |
 | [Agent service](services/agent-service/) | Dataset curation, feedback, model registry, artifact storage and Ollama inference |
+| [Portfolio model training](training/portfolio-chat/) | Consent-based dataset curation and QLoRA adaptation for the website assistant |
 | [PEFT API](services/peft-api/) | Training and inference API scaffold |
 
 ## Development

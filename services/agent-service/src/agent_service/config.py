@@ -12,6 +12,9 @@ class Settings(BaseSettings):
     max_upload_bytes: int = Field(default=20 * 1024**3, gt=0)
     ollama_base_url: str = "http://127.0.0.1:11434"
     ollama_timeout_seconds: float = Field(default=120, gt=0)
+    portfolio_chat_enabled: bool = False
+    portfolio_model: str = "hector-portfolio:latest"
+    portfolio_min_interval_seconds: float = Field(default=3, ge=0)
 
 
 @lru_cache

@@ -42,3 +42,23 @@ jobs:
       - run: uv run ty check
       - run: uv run pytest
       - run: docker build -t agent-service:test .
+
+  publish:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - uses: docker/build-push-action@v6
+        with:
+          context: services/agent-service
+          push: true
+          tags: ghcr.io/hectorauvinen/ml-platform-agent-service:${{ github.sha }}
